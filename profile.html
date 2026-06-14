@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="View your NayePankh Foundation profile, activity, and account details." />
+  <title>My Profile — NayePankh Foundation</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌱</text></svg>" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dark-mode.css" />
+  <style>
+    /* ─── Profile Page Specific Styles ─────────────────────── */
+    .profile-page {
+      min-height: 100vh;
+      background: var(--bg-section);
+      padding-bottom: 60px;
+    }
+
+    /* Cover Banner */
+    .profile-cover {
+      height: 220px;
+      background: linear-gradient(135deg, #0D3B1A 0%, #1B5E20 45%, #2E7D32 75%, #43A047 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .profile-cover::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M50 50c0-5.523 4.477-10 10-10s10 4.477 10 10-4.477 10-10 10c0 5.523-4.477 10-10 10s-10-4.477-10-10 4.477-10 10-10zM10 10c0-5.523 4.477-10 10-10s10 4.477 10 10-4.477 10-10 10c0 5.523-4.477 10-10 10S0 25.523 0 20s4.477-10 10-10z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .profile-cover::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 80px;
+      background: linear-gradient(to bottom, transparent, rgba(46,125,50,0.15));
+    }
+    .cover-decorations {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .cover-circle {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    /* Profile Identity Block */
+    .profile-identity {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+    }
+    .profile-identity-inner {
+      display: flex;
+      align-items: flex-end;
+      gap: 28px;
+      margin-top: -64px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Avatar */
+    .profile-avatar-wrap {
+      position: relative;
+      flex-shrink: 0;
+    }
+    .profile-avatar-large {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #1B5E20, #43A047);
+      border: 4px solid var(--bg-card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: white;
+      box-shadow: 0 8px 32px rgba(46,125,50,0.35);
+      transition: transform 0.3s ease;
+    }
+    .profile-avatar-large:hover { transform: scale(1.04); }
+    .avatar-online-dot {
+      position: absolute;
+      bottom: 8px; right: 8px;
+      width: 18px; height: 18px;
+      background: #4CAF50;
+      border: 3px solid var(--bg-card);
+      border-radius: 50%;
+    }
+
+    /* Name + Meta */
+    .profile-meta {
+      flex: 1;
+      padding-bottom: 8px;
+    }
+    .profile-meta h1 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+      line-height: 1.2;
+    }
+    .profile-meta-email {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+    .profile-meta-badges {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 14px;
+      border-radius: 50px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+    .badge-pill.role {
+      background: linear-gradient(135deg, rgba(46,125,50,0.12), rgba(129,199,132,0.18));
+      color: var(--primary);
+      border: 1px solid rgba(46,125,50,0.2);
+    }
+    .badge-pill.status {
+      background: rgba(76,175,80,0.12);
+      color: #388E3C;
+      border: 1px solid rgba(76,175,80,0.2);
+    }
+    .badge-pill.admin-badge {
+      background: linear-gradient(135deg, #E65100, #F57C00);
+      color: white;
+    }
+
+    /* Profile Header Actions */
+    .profile-header-actions {
+      display: flex;
+      gap: 10px;
+      padding-bottom: 8px;
+      flex-shrink: 0;
+      align-self: flex-end;
+    }
+
+    /* Main Profile Layout */
+    .profile-layout {
+      max-width: 1100px;
+      margin: 32px auto 0;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    /* Left Sidebar */
+    .profile-sidebar { display: flex; flex-direction: column; gap: 20px; }
+
+    /* Right Content */
+    .profile-content { display: flex; flex-direction: column; gap: 20px; }
+
+    /* Profile Cards */
+    .p-card {
+      background: var(--bg-card);
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      transition: box-shadow 0.3s ease;
+    }
+    .p-card:hover { box-shadow: var(--shadow-md); }
+
+    .p-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--border);
+    }
+    .p-card-header h3 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    .p-card-header-icon {
+      font-size: 1rem;
+      width: 32px; height: 32px;
+      background: rgba(46,125,50,0.08);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Detail Rows */
+    .detail-list { padding: 8px 0; }
+    .detail-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 13px 22px;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.2s;
+    }
+    .detail-row:last-child { border-bottom: none; }
+    .detail-row:hover { background: rgba(46,125,50,0.03); }
+    .detail-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .detail-value {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      text-align: right;
+      max-width: 200px;
+      word-break: break-all;
+    }
+    .detail-value.mono {
+      font-family: 'Courier New', monospace;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      background: var(--bg-section);
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    /* Stats Row */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+    }
+    .stat-cell {
+      padding: 22px 16px;
+      text-align: center;
+      border-right: 1px solid var(--border);
+      transition: background 0.2s;
+    }
+    .stat-cell:last-child { border-right: none; }
+    .stat-cell:hover { background: rgba(46,125,50,0.04); }
+    .stat-cell-number {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .stat-cell-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Quick Actions */
+    .quick-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .quick-action-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 15px 22px;
+      border-bottom: 1px solid var(--border);
+      text-decoration: none;
+      color: var(--text-primary);
+      transition: background 0.2s ease, padding-left 0.2s ease;
+      cursor: pointer;
+      background: none;
+      border: none;
+      border-bottom: 1px solid var(--border);
+      width: 100%;
+      font-family: var(--font);
+      text-align: left;
+    }
+    .quick-action-item:last-child { border-bottom: none; }
+    .quick-action-item:hover {
+      background: rgba(46,125,50,0.05);
+      padding-left: 28px;
+    }
+    .action-icon {
+      width: 36px; height: 36px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .action-text { flex: 1; }
+    .action-text strong { display: block; font-size: 0.88rem; font-weight: 600; }
+    .action-text span { font-size: 0.77rem; color: var(--text-muted); }
+    .action-arrow { color: var(--text-muted); font-size: 0.75rem; }
+
+    /* Activity Timeline */
+    .timeline { padding: 20px 22px; display: flex; flex-direction: column; gap: 0; }
+    .timeline-item {
+      display: flex;
+      gap: 16px;
+      padding-bottom: 24px;
+      position: relative;
+    }
+    .timeline-item:last-child { padding-bottom: 0; }
+    .timeline-item:not(:last-child)::before {
+      content: '';
+      position: absolute;
+      left: 15px;
+      top: 32px;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--border), transparent);
+    }
+    .timeline-dot {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+      z-index: 1;
+    }
+    .timeline-body { flex: 1; }
+    .timeline-body strong { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 2px; }
+    .timeline-body span { font-size: 0.78rem; color: var(--text-muted); }
+    .timeline-empty {
+      text-align: center;
+      padding: 32px 20px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    /* Edit Modal */
+    .edit-modal-content {
+      background: var(--bg-card);
+      border-radius: 20px;
+      padding: 40px;
+      max-width: 460px;
+      width: 90%;
+      animation: modal-slide-up 0.35s cubic-bezier(0.25,0.8,0.25,1);
+    }
+    .edit-modal-content h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .edit-modal-content p {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      margin-bottom: 28px;
+    }
+    .edit-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 24px; }
+
+    /* Loading skeleton */
+    .skeleton {
+      background: linear-gradient(90deg, var(--border) 25%, var(--bg-section) 50%, var(--border) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s infinite;
+      border-radius: 6px;
+      display: inline-block;
+    }
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    /* Dark mode extras */
+    body.dark-mode .profile-avatar-large { border-color: #1E1E1E; }
+    body.dark-mode .avatar-online-dot { border-color: #1E1E1E; }
+    body.dark-mode .p-card { background: #1E1E1E; border-color: #2C2C2C; }
+    body.dark-mode .p-card-header { border-bottom-color: #2C2C2C; }
+    body.dark-mode .detail-row { border-bottom-color: #2C2C2C; }
+    body.dark-mode .detail-value.mono { background: #121212; }
+    body.dark-mode .stat-cell { border-right-color: #2C2C2C; }
+    body.dark-mode .quick-action-item { border-bottom-color: #2C2C2C; }
+    body.dark-mode .quick-action-item:hover { background: rgba(46,125,50,0.08); }
+    body.dark-mode .badge-pill.role { background: rgba(46,125,50,0.2); border-color: rgba(46,125,50,0.3); }
+    body.dark-mode .badge-pill.status { background: rgba(76,175,80,0.15); border-color: rgba(76,175,80,0.25); color: #81C784; }
+    body.dark-mode .edit-modal-content { background: #1E1E1E; }
+
+    /* Responsive */
+    @media (max-width: 820px) {
+      .profile-layout { grid-template-columns: 1fr; }
+      .profile-identity-inner { flex-direction: column; align-items: flex-start; gap: 16px; margin-top: -52px; }
+      .profile-avatar-large { width: 96px; height: 96px; font-size: 2.2rem; }
+      .profile-header-actions { align-self: flex-start; }
+      .stats-row { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 480px) {
+      .profile-cover { height: 160px; }
+      .stats-row { grid-template-columns: 1fr; }
+      .stat-cell { border-right: none; border-bottom: 1px solid var(--border); }
+      .stat-cell:last-child { border-bottom: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══════════ NAVBAR ══════════ -->
+  <nav id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="nav-logo">
+        <div class="logo-icon">🌱</div>
+        <span>NayePankh<small>Foundation</small></span>
+      </a>
+      <ul id="nav-menu">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+        <li><a href="volunteer-form.html" class="nav-link">Volunteer</a></li>
+        <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+      </ul>
+      <div class="nav-right">
+        <div class="dark-toggle">
+          <span class="toggle-icon">☀️</span>
+          <label class="dark-toggle-label" for="dark-mode-toggle" title="Toggle dark mode">
+            <input type="checkbox" id="dark-mode-toggle" />
+            <span class="toggle-slider"></span>
+          </label>
+          <span class="toggle-icon">🌙</span>
+        </div>
+        <button id="hamburger" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ══════════ PROFILE PAGE ══════════ -->
+  <main class="profile-page">
+
+    <!-- Cover Banner -->
+    <div class="profile-cover">
+      <div class="cover-decorations">
+        <div class="cover-circle" style="width:200px;height:200px;top:-60px;left:10%;"></div>
+        <div class="cover-circle" style="width:120px;height:120px;top:30px;right:15%;"></div>
+        <div class="cover-circle" style="width:80px;height:80px;bottom:-20px;right:35%;"></div>
+        <div class="cover-circle" style="width:300px;height:300px;top:-100px;right:-60px;"></div>
+      </div>
+    </div>
+
+    <!-- Identity Block -->
+    <div class="profile-identity">
+      <div class="profile-identity-inner">
+        <!-- Avatar -->
+        <div class="profile-avatar-wrap">
+          <div class="profile-avatar-large" id="profile-avatar">V</div>
+          <div class="avatar-online-dot" title="Account active"></div>
+        </div>
+
+        <!-- Name + Badges -->
+        <div class="profile-meta">
+          <h1 id="profile-name">Loading...</h1>
+          <div class="profile-meta-email" id="profile-email">—</div>
+          <div class="profile-meta-badges">
+            <span class="badge-pill role" id="profile-role-badge">🌱 Volunteer</span>
+            <span class="badge-pill status">✅ Active</span>
+            <span class="badge-pill admin-badge hidden" id="admin-badge">🛡️ Admin</span>
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="profile-header-actions">
+          <button id="edit-profile-btn" class="btn btn-ghost" style="font-size:0.88rem;padding:10px 20px;">
+            ✏️ Edit Name
+          </button>
+          <button id="logout-btn" class="btn btn-primary" style="font-size:0.88rem;padding:10px 20px;">
+            🚪 Logout
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Layout -->
+    <div class="profile-layout">
+
+      <!-- ── LEFT SIDEBAR ── -->
+      <aside class="profile-sidebar">
+
+        <!-- Account Details Card -->
+        <div class="p-card">
+          <div class="p-card-header">
+            <h3>Account Details</h3>
+            <div class="p-card-header-icon">👤</div>
+          </div>
+          <div class="detail-list">
+            <div class="detail-row">
+              <span class="detail-label">📛 Name</span>
+              <span class="detail-value" id="detail-name">—</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">✉️ Email</span>
+              <span class="detail-value" id="detail-email">—</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">🎖️ Role</span>
+              <span class="detail-value" id="detail-role">—</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">📅 Member Since</span>
+              <span class="detail-value" id="detail-created">—</span>
+            </div>
+            <div class="detail-row" style="flex-direction:column;align-items:flex-start;gap:6px;">
+              <span class="detail-label">🔑 User ID</span>
+              <span class="detail-value mono" id="detail-uid">—</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Actions Card -->
+        <div class="p-card">
+          <div class="p-card-header">
+            <h3>Quick Actions</h3>
+            <div class="p-card-header-icon">⚡</div>
+          </div>
+          <div class="quick-actions">
+            <a href="dashboard.html" class="quick-action-item">
+              <div class="action-icon" style="background:rgba(46,125,50,0.1);">📊</div>
+              <div class="action-text">
+                <strong>Volunteer Dashboard</strong>
+                <span>Browse all registered volunteers</span>
+              </div>
+              <span class="action-arrow">›</span>
+            </a>
+            <a href="volunteer-form.html" class="quick-action-item">
+              <div class="action-icon" style="background:rgba(25,118,210,0.1);">📝</div>
+              <div class="action-text">
+                <strong>Volunteer Form</strong>
+                <span>Submit a new application</span>
+              </div>
+              <span class="action-arrow">›</span>
+            </a>
+            <a href="index.html#programs" class="quick-action-item">
+              <div class="action-icon" style="background:rgba(249,168,37,0.1);">🎯</div>
+              <div class="action-text">
+                <strong>Our Programs</strong>
+                <span>Explore what we do</span>
+              </div>
+              <span class="action-arrow">›</span>
+            </a>
+            <a href="admin.html" id="admin-link" class="quick-action-item hidden">
+              <div class="action-icon" style="background:rgba(230,81,0,0.1);">🛡️</div>
+              <div class="action-text">
+                <strong>Admin Panel</strong>
+                <span>Manage all volunteers</span>
+              </div>
+              <span class="action-arrow">›</span>
+            </a>
+            <button class="quick-action-item" id="logout-btn-2">
+              <div class="action-icon" style="background:rgba(198,40,40,0.1);">🚪</div>
+              <div class="action-text">
+                <strong>Sign Out</strong>
+                <span>Logout from your account</span>
+              </div>
+              <span class="action-arrow">›</span>
+            </button>
+          </div>
+        </div>
+
+      </aside>
+
+      <!-- ── RIGHT CONTENT ── -->
+      <div class="profile-content">
+
+        <!-- Activity Snapshot Card -->
+        <div class="p-card">
+          <div class="p-card-header">
+            <h3>Activity Snapshot</h3>
+            <div class="p-card-header-icon">📈</div>
+          </div>
+          <div class="stats-row">
+            <div class="stat-cell">
+              <div class="stat-cell-number" id="applications-count">—</div>
+              <div class="stat-cell-label">Forms Submitted</div>
+            </div>
+            <div class="stat-cell">
+              <div class="stat-cell-number" id="last-submission-day">—</div>
+              <div class="stat-cell-label">Last Submission</div>
+            </div>
+            <div class="stat-cell">
+              <div class="stat-cell-number" id="latest-area" style="font-size:1rem;">—</div>
+              <div class="stat-cell-label">Primary Interest</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Volunteer Submissions Timeline -->
+        <div class="p-card">
+          <div class="p-card-header">
+            <h3>My Submissions</h3>
+            <div class="p-card-header-icon">📋</div>
+          </div>
+          <div class="timeline" id="submissions-timeline">
+            <div class="timeline-empty">⏳ Loading activity...</div>
+          </div>
+        </div>
+
+        <!-- Impact Card -->
+        <div class="p-card" style="background:linear-gradient(135deg,#1B5E20,#2E7D32,#388E3C);color:white;border:none;">
+          <div style="padding:32px;">
+            <div style="font-size:2.5rem;margin-bottom:12px;">🌍</div>
+            <h3 style="font-size:1.2rem;font-weight:800;margin-bottom:8px;color:white;">You're Making a Difference!</h3>
+            <p style="font-size:0.88rem;color:rgba(255,255,255,0.8);line-height:1.7;margin-bottom:20px;">
+              Every volunteer like you brings us closer to our mission of empowering communities across India. Thank you for being part of the NayePankh family!
+            </p>
+            <a href="volunteer-form.html" class="btn" style="background:rgba(255,255,255,0.15);color:white;border:1px solid rgba(255,255,255,0.3);backdrop-filter:blur(8px);font-size:0.88rem;">
+              🤝 Submit Another Form →
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- ══════════ EDIT NAME MODAL ══════════ -->
+  <div class="modal-overlay" id="edit-modal" role="dialog" aria-modal="true" aria-labelledby="edit-modal-title">
+    <div class="edit-modal-content">
+      <div style="font-size:2rem;margin-bottom:12px;">✏️</div>
+      <h3 id="edit-modal-title">Edit Display Name</h3>
+      <p>Update the name displayed on your profile and across the platform.</p>
+      <div class="form-group">
+        <label for="edit-name-input">Full Name</label>
+        <input type="text" id="edit-name-input" placeholder="Enter your name" autocomplete="name" />
+        <span id="edit-name-error" class="field-error"></span>
+      </div>
+      <div id="edit-success-msg" style="display:none;background:#E8F5E9;color:#2E7D32;padding:10px 14px;border-radius:8px;font-size:0.85rem;font-weight:600;margin-top:8px;">
+        ✅ Name updated successfully!
+      </div>
+      <div class="edit-actions">
+        <button id="edit-cancel" class="btn btn-ghost" style="font-size:0.88rem;padding:10px 20px;">Cancel</button>
+        <button id="edit-save" class="btn btn-primary" style="font-size:0.88rem;padding:10px 24px;">💾 Save</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js?v=5" type="module"></script>
+  <script src="js/profile.js" type="module"></script>
+</body>
+</html>

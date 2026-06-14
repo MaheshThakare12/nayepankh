@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Login or register to your NayePankh Foundation account to access the volunteer dashboard." />
+  <title>Login — NayePankh Foundation</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌱</text></svg>" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dark-mode.css" />
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="nav-logo">
+        <div class="logo-icon">🌱</div>
+        <span>NayePankh<small>Foundation</small></span>
+      </a>
+      <ul id="nav-menu">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="index.html#about" class="nav-link">About</a></li>
+        <li><a href="index.html#programs" class="nav-link">Programs</a></li>
+        <li><a href="volunteer-form.html" class="nav-link nav-volunteer-btn">Volunteer</a></li>
+      </ul>
+      <div class="nav-right">
+        <div class="dark-toggle">
+          <span class="toggle-icon">☀️</span>
+          <label class="dark-toggle-label" for="dark-mode-toggle">
+            <input type="checkbox" id="dark-mode-toggle" />
+            <span class="toggle-slider"></span>
+          </label>
+          <span class="toggle-icon">🌙</span>
+        </div>
+        <button id="hamburger" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Auth Page -->
+  <main class="auth-page">
+    <div class="auth-card">
+      <!-- Logo -->
+      <div class="auth-logo">
+        <div class="logo-icon">🌱</div>
+        <h1>NayePankh Foundation</h1>
+        <p>Welcome back! Access your volunteer portal</p>
+      </div>
+
+      <!-- Tabs -->
+      <div class="auth-tabs">
+        <button id="login-tab" class="auth-tab active">Sign In</button>
+        <button id="register-tab" class="auth-tab">Create Account</button>
+      </div>
+
+      <!-- ── LOGIN FORM ── -->
+      <div id="login-form-container" class="auth-form-container active">
+        <div id="login-general-error" class="error-msg general-error"></div>
+        <div id="login-success" class="success-msg general-success"></div>
+
+        <form id="login-form" novalidate>
+          <div class="form-group">
+            <label for="login-email">Email Address</label>
+            <input type="email" id="login-email" placeholder="you@example.com" autocomplete="email" required />
+            <span id="login-email-error" class="error-msg"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="login-password">Password</label>
+            <input type="password" id="login-password" placeholder="Enter your password" autocomplete="current-password" required />
+            <span id="login-password-error" class="error-msg"></span>
+          </div>
+
+          <div style="text-align:right; margin-top:-12px; margin-bottom:20px;">
+            <a id="forgot-password" href="#" class="forgot-link">Forgot password?</a>
+          </div>
+
+          <button type="submit" id="login-btn" class="btn btn-primary" style="width:100%;" data-original-text="Sign In">
+            🔐 Sign In
+          </button>
+        </form>
+
+        <div class="divider" style="text-align:center; margin:16px 0; color:#888;">— OR —</div>
+
+        <button id="google-login-btn" type="button" class="btn btn-outline google-login-btn" style="width:100%; display:flex; align-items:center; justify-content:center; gap:10px;">
+          <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+            <path fill="#FFC107" d="M43.611,20.083H42V20H24v8h11.303c-1.649,4.657-6.08,8-11.303,8c-6.627,0-12-5.373-12-12c0-6.627,5.373-12,12-12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C12.955,4,4,12.955,4,24c0,11.045,8.955,20,20,20c11.045,0,20-8.955,20-20C44,22.659,43.862,21.35,43.611,20.083z"/>
+            <path fill="#FF3D00" d="M6.306,14.691l6.571,4.819C14.655,15.108,18.961,12,24,12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C16.318,4,9.656,8.337,6.306,14.691z"/>
+            <path fill="#4CAF50" d="M24,44c5.166,0,9.86-1.977,13.409-5.192l-6.19-5.238C29.211,35.091,26.715,36,24,36c-5.202,0-9.619-3.317-11.283-7.946l-6.522,5.025C9.505,39.556,16.227,44,24,44z"/>
+            <path fill="#1976D2" d="M43.611,20.083H42V20H24v8h11.303c-0.792,2.237-2.231,4.166-4.087,5.571c0.001-0.001,0.002-0.001,0.003-0.002l6.19,5.238C36.971,39.205,44,34,44,24C44,22.659,43.862,21.35,43.611,20.083z"/>
+          </svg>
+          Continue with Google
+        </button>
+
+        <p class="auth-footer-text" style="margin-top:20px;">
+          Don't have an account?
+          <a class="auth-link" onclick="document.getElementById('register-tab').click()">Create one →</a>
+        </p>
+      </div>
+
+      <!-- ── REGISTER FORM ── -->
+      <div id="register-form-container" class="auth-form-container">
+        <div id="register-general-error" class="error-msg general-error"></div>
+        <div id="register-success" class="success-msg general-success"></div>
+
+        <form id="register-form" novalidate>
+          <div class="form-group">
+            <label for="reg-name">Full Name</label>
+            <input type="text" id="reg-name" placeholder="Priya Sharma" autocomplete="name" required />
+            <span id="reg-name-error" class="error-msg"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="reg-email">Email Address</label>
+            <input type="email" id="reg-email" placeholder="you@example.com" autocomplete="email" required />
+            <span id="reg-email-error" class="error-msg"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="reg-password">Password</label>
+            <input type="password" id="reg-password" placeholder="Min. 6 characters" autocomplete="new-password" required />
+            <span id="reg-password-error" class="error-msg"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="reg-confirm-password">Confirm Password</label>
+            <input type="password" id="reg-confirm-password" placeholder="Re-enter password" autocomplete="new-password" required />
+            <span id="reg-confirm-error" class="error-msg"></span>
+          </div>
+
+          <button type="submit" id="register-btn" class="btn btn-primary" style="width:100%;" data-original-text="Create Account">
+            🌱 Create Account
+          </button>
+        </form>
+
+        <p class="auth-footer-text" style="margin-top:20px;">
+          Already have an account?
+          <a class="auth-link" onclick="document.getElementById('login-tab').click()">Sign in →</a>
+        </p>
+      </div>
+
+      <!-- Divider -->
+      <div style="text-align:center;margin-top:28px;padding-top:24px;border-top:1px solid var(--border);">
+        <p style="font-size:0.8rem;color:var(--text-muted);">
+          By continuing, you agree to our <a href="#" style="color:var(--primary)">Terms</a> and <a href="#" style="color:var(--primary)">Privacy Policy</a>.
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/main.js?v=5" type="module"></script>
+  <script src="js/auth.js" type="module"></script>
+</body>
+</html>

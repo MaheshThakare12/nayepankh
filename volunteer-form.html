@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Join NayePankh Foundation as a volunteer. Fill out this quick form to start making an impact in your community." />
+  <title>Volunteer Registration — NayePankh Foundation</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌱</text></svg>" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dark-mode.css" />
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="nav-logo">
+        <div class="logo-icon">🌱</div>
+        <span>NayePankh<small>Foundation</small></span>
+      </a>
+      <ul id="nav-menu">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="index.html#about" class="nav-link">About</a></li>
+        <li><a href="index.html#programs" class="nav-link">Programs</a></li>
+        <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+        <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+        <li><a href="login.html" class="nav-link">Login</a></li>
+      </ul>
+      <div class="nav-right">
+        <div class="dark-toggle">
+          <span class="toggle-icon">☀️</span>
+          <label class="dark-toggle-label" for="dark-mode-toggle">
+            <input type="checkbox" id="dark-mode-toggle" />
+            <span class="toggle-slider"></span>
+          </label>
+          <span class="toggle-icon">🌙</span>
+        </div>
+        <button id="hamburger" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Volunteer Form Page -->
+  <main class="vol-form-page">
+    <div class="container">
+      <!-- Header -->
+      <div class="vol-form-header section-animate">
+        <div class="section-tag">Join Our Team</div>
+        <h1 class="section-title">Become a Volunteer</h1>
+        <p class="section-subtitle">Fill out the form below and take the first step towards making a real difference. Every volunteer counts!</p>
+      </div>
+
+      <!-- Form Card -->
+      <div class="vol-form-card">
+        <div id="form-general-error" class="form-general-error"></div>
+
+        <form id="volunteer-form" novalidate>
+
+          <!-- Row 1: Name + Email -->
+          <div class="form-row">
+            <div class="form-group">
+              <label for="vol-name">Full Name <span style="color:#c62828">*</span></label>
+              <input type="text" id="vol-name" placeholder="Priya Sharma" required autocomplete="name" />
+              <span id="vol-name-error" class="field-error"></span>
+            </div>
+            <div class="form-group">
+              <label for="vol-email">Email Address <span style="color:#c62828">*</span></label>
+              <input type="email" id="vol-email" placeholder="priya@example.com" required autocomplete="email" />
+              <span id="vol-email-error" class="field-error"></span>
+            </div>
+          </div>
+
+          <!-- Row 2: Phone + Age -->
+          <div class="form-row">
+            <div class="form-group">
+              <label for="vol-phone">Phone Number <span style="color:#c62828">*</span></label>
+              <input type="tel" id="vol-phone" placeholder="10-digit mobile number" maxlength="10" required />
+              <span id="vol-phone-error" class="field-error"></span>
+            </div>
+            <div class="form-group">
+              <label for="vol-age">Age <span style="color:#c62828">*</span></label>
+              <input type="number" id="vol-age" placeholder="e.g. 22" min="16" max="80" required />
+              <span id="vol-age-error" class="field-error"></span>
+            </div>
+          </div>
+
+          <!-- City -->
+          <div class="form-group">
+            <label for="vol-city">City <span style="color:#c62828">*</span></label>
+            <input type="text" id="vol-city" placeholder="New Delhi" required autocomplete="address-level2" />
+            <span id="vol-city-error" class="field-error"></span>
+          </div>
+
+          <!-- Area of Interest -->
+          <div class="form-group">
+            <label for="vol-area">Area of Interest <span style="color:#c62828">*</span></label>
+            <select id="vol-area" required>
+              <option value="">— Select an area —</option>
+              <option value="Education">📚 Education Support</option>
+              <option value="Awareness Campaigns">📢 Awareness Campaigns</option>
+              <option value="Community Welfare">🤝 Community Welfare</option>
+              <option value="Skill Development">🛠️ Skill Development</option>
+              <option value="Other">✨ Other</option>
+            </select>
+            <span id="vol-area-error" class="field-error"></span>
+          </div>
+
+          <!-- Availability -->
+          <div class="form-group">
+            <label>Availability <span style="color:#c62828">*</span></label>
+            <div class="radio-group">
+              <label class="radio-option">
+                <input type="radio" name="availability" value="Weekdays" />
+                <span>📅 Weekdays</span>
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="availability" value="Weekends" />
+                <span>🏖️ Weekends</span>
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="availability" value="Both" />
+                <span>🔁 Both</span>
+              </label>
+            </div>
+            <span id="vol-avail-error" class="field-error"></span>
+          </div>
+
+          <!-- Message -->
+          <div class="form-group">
+            <label for="vol-message">Why do you want to volunteer? <span style="color:var(--text-muted);font-weight:400">(optional)</span></label>
+            <textarea id="vol-message" rows="4" placeholder="Share your motivation and what drives you to give back..."></textarea>
+          </div>
+
+          <!-- Submit -->
+          <button type="submit" id="vol-submit" class="btn btn-primary" style="width:100%;font-size:1rem;padding:15px;">
+            🌱 Submit Application
+          </button>
+
+          <p style="text-align:center;font-size:0.82rem;color:var(--text-muted);margin-top:16px;">
+            We'll reach out to you within 2-3 business days after reviewing your application.
+          </p>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <!-- Success Modal -->
+  <div class="modal-overlay" id="success-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="success-modal">
+      <div class="modal-icon">🎉</div>
+      <h2 id="modal-title">Application Submitted!</h2>
+      <p>Thank you for registering as a volunteer with NayePankh Foundation! We'll review your application and contact you within 2-3 business days.</p>
+      <button id="modal-close" class="btn btn-primary">
+        ✅ Awesome, Thanks!
+      </button>
+    </div>
+  </div>
+
+  <script src="js/main.js?v=5" type="module"></script>
+  <script src="js/volunteer.js" type="module"></script>
+</body>
+</html>

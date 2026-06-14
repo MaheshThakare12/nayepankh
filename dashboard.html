@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="NayePankh Foundation Volunteer Dashboard — View and search all registered volunteers." />
+  <title>Dashboard — NayePankh Foundation</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌱</text></svg>" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dark-mode.css" />
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav id="navbar" style="position:relative;background:transparent;border:none;backdrop-filter:none;">
+    <div class="container nav-inner">
+      <a href="index.html" class="nav-logo" style="color:white;">
+        <div class="logo-icon">🌱</div>
+        <span style="color:white;">NayePankh<small style="color:rgba(255,255,255,0.7)">Foundation</small></span>
+      </a>
+      <ul id="nav-menu">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="volunteer-form.html" class="nav-link">Register</a></li>
+      </ul>
+      <div class="nav-right">
+        <div class="dark-toggle">
+          <span class="toggle-icon">☀️</span>
+          <label class="dark-toggle-label" for="dark-mode-toggle">
+            <input type="checkbox" id="dark-mode-toggle" />
+            <span class="toggle-slider"></span>
+          </label>
+          <span class="toggle-icon">🌙</span>
+        </div>
+        <button id="hamburger" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Dashboard Page -->
+  <main class="dashboard-page">
+    <!-- Hero Header -->
+    <div class="dashboard-header">
+      <div class="container">
+        <div class="dashboard-header-inner">
+          <div class="dashboard-welcome">
+            <h1>Welcome, <span id="welcome-name">Volunteer</span>! 👋</h1>
+            <p>Here's an overview of all registered volunteers.</p>
+          </div>
+          <div class="dashboard-actions">
+            <a href="profile.html" class="btn btn-outline">
+              👤 My Profile
+            </a>
+            <a href="volunteer-form.html" class="btn btn-outline">
+              ➕ New Registration
+            </a>
+            <button id="logout-btn" class="btn btn-outline">
+              🚪 Logout
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container" style="margin-top: 0;">
+      <div class="dashboard-card">
+        <div class="card-header">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <h2>Volunteer Directory</h2>
+            <span class="count-badge" id="volunteer-count">—</span>
+          </div>
+          <div class="search-input">
+            <span>🔍</span>
+            <input
+              type="text"
+              id="search-input"
+              placeholder="Search by name, city, or area..."
+              aria-label="Search volunteers"
+            />
+          </div>
+        </div>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Volunteer Name</th>
+                <th>City</th>
+                <th>Area of Interest</th>
+                <th>Availability</th>
+                <th>Submitted Date</th>
+              </tr>
+            </thead>
+            <tbody id="volunteers-tbody">
+              <tr>
+                <td colspan="5">
+                  <p class="loading-text" id="table-loading">⏳ Loading volunteers...</p>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <p id="table-empty" class="no-results hidden">
+            📭 No volunteers registered yet. Be the first — <a href="volunteer-form.html" style="color:var(--primary);font-weight:600">register here</a>!
+          </p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/main.js?v=5" type="module"></script>
+  <script src="js/dashboard.js" type="module"></script>
+</body>
+</html>

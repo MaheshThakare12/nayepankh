@@ -1,0 +1,209 @@
+/* ============================================================
+   dark-mode.css — Dark Theme Overrides
+   NayePankh Foundation Platform
+   Apply by adding class="dark-mode" to <body>
+   ============================================================ */
+
+body.dark-mode {
+  --bg: #121212;
+  --bg-card: #1E1E1E;
+  --bg-section: #181818;
+  --text-primary: #E8EAF0;
+  --text-secondary: #A0ABBF;
+  --text-muted: #6B7A95;
+  --border: #2C2C2C;
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.4);
+  --shadow-md: 0 8px 24px rgba(0,0,0,0.5);
+  --shadow-lg: 0 20px 50px rgba(0,0,0,0.6);
+}
+
+/* ── Navbar ─────────────────────────────────────────────── */
+body.dark-mode #navbar {
+  background: rgba(18,18,18,0.9);
+  border-bottom-color: #2C2C2C;
+}
+
+body.dark-mode .nav-link { color: #A0ABBF; }
+body.dark-mode .nav-link:hover { color: #81C784; background: rgba(129,199,132,0.08); }
+body.dark-mode .nav-profile-chip { background: rgba(129,199,132,0.12); border-color: rgba(129,199,132,0.16); }
+body.dark-mode .nav-profile-text strong { color: #E8EAF0; }
+body.dark-mode .nav-profile-text small { color: #A0ABBF; }
+
+body.dark-mode #hamburger span { background: #E8EAF0; }
+
+body.dark-mode #nav-menu {
+  background: #1E1E1E;
+  border-bottom-color: #2C2C2C;
+}
+
+/* ── About Section ───────────────────────────────────────── */
+body.dark-mode .highlight-item {
+  background: rgba(46,125,50,0.08);
+}
+
+body.dark-mode .stat-item {
+  background: #1E1E1E;
+  border-color: #2C2C2C;
+}
+
+/* ── Program Cards ───────────────────────────────────────── */
+body.dark-mode .program-card {
+  background: #1E1E1E;
+  border-color: #2C2C2C;
+}
+
+body.dark-mode .program-icon {
+  background: rgba(46,125,50,0.15);
+}
+
+/* ── Testimonials ─────────────────────────────────────────── */
+body.dark-mode .testimonial-card {
+  background: #1E1E1E;
+  border-color: #2C2C2C;
+}
+
+/* ── Contact Section ─────────────────────────────────────── */
+body.dark-mode .contact-item {
+  background: #1E1E1E;
+  border-color: #2C2C2C;
+}
+body.dark-mode .contact-item:hover { border-color: var(--primary); }
+
+body.dark-mode .social-btn {
+  background: #1E1E1E;
+  border-color: #2C2C2C;
+  color: #E8EAF0;
+}
+
+body.dark-mode .contact-form-card {
+  background: #1E1E1E;
+  border-color: #2C2C2C;
+}
+
+body.dark-mode .form-group input,
+body.dark-mode .form-group select,
+body.dark-mode .form-group textarea {
+  background: #121212;
+  border-color: #2C2C2C;
+  color: #E8EAF0;
+}
+
+body.dark-mode .form-group input::placeholder,
+body.dark-mode .form-group textarea::placeholder {
+  color: #6B7A95;
+}
+
+body.dark-mode .form-group select option { background: #1E1E1E; }
+
+body.dark-mode .form-success { background: rgba(46,125,50,0.15); border-color: rgba(46,125,50,0.2); }
+
+/* ── Auth Page ───────────────────────────────────────────── */
+body.dark-mode .auth-card {
+  background: #1E1E1E;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+}
+
+body.dark-mode .auth-logo h1 { color: var(--secondary); }
+body.dark-mode .auth-logo p { color: #6B7A95; }
+
+body.dark-mode .auth-tabs { background: #121212; }
+body.dark-mode .auth-tab { color: #6B7A95; }
+body.dark-mode .auth-tab.active { background: #2C2C2C; color: var(--secondary); }
+body.dark-mode .google-login-btn { background: #121212 !important; border-color: #2C2C2C !important; color: #E8EAF0 !important; }
+body.dark-mode .google-login-btn:hover { background: #181818 !important; border-color: var(--secondary) !important; }
+
+body.dark-mode .auth-footer-text { color: #6B7A95; }
+
+/* ── Volunteer Form ───────────────────────────────────────── */
+body.dark-mode .vol-form-page { background: #121212; }
+
+body.dark-mode .vol-form-card {
+  background: #1E1E1E;
+  border-color: #2C2C2C;
+}
+
+body.dark-mode #vol-name,
+body.dark-mode #vol-email,
+body.dark-mode #vol-phone,
+body.dark-mode #vol-age,
+body.dark-mode #vol-city,
+body.dark-mode #vol-area,
+body.dark-mode #vol-message {
+  background: #121212;
+  border-color: #2C2C2C;
+  color: #E8EAF0;
+}
+
+body.dark-mode #vol-name::placeholder,
+body.dark-mode #vol-phone::placeholder,
+body.dark-mode #vol-age::placeholder,
+body.dark-mode #vol-city::placeholder,
+body.dark-mode #vol-message::placeholder {
+  color: #6B7A95;
+}
+
+body.dark-mode .radio-option { color: #A0ABBF; }
+
+body.dark-mode .success-modal,
+body.dark-mode .confirm-modal {
+  background: #1E1E1E;
+}
+
+body.dark-mode .success-modal p,
+body.dark-mode .confirm-modal p { color: #A0ABBF; }
+
+/* ── Dashboard ───────────────────────────────────────────── */
+body.dark-mode .dashboard-page { background: #121212; }
+
+body.dark-mode .dashboard-card { background: #1E1E1E; border-color: #2C2C2C; }
+body.dark-mode .profile-detail-row { border-bottom-color: #2C2C2C; }
+body.dark-mode .profile-hero-text p { color: #A0ABBF; }
+body.dark-mode .profile-detail-row strong { color: #E8EAF0; }
+
+body.dark-mode .card-header { border-bottom-color: #2C2C2C; }
+
+body.dark-mode .search-input { background: #121212; border-color: #2C2C2C; }
+body.dark-mode .search-input input { color: #E8EAF0; }
+
+body.dark-mode th { background: #181818; color: #6B7A95; }
+body.dark-mode td { border-bottom-color: #2C2C2C; color: #E8EAF0; }
+body.dark-mode tr:hover td { background: rgba(46,125,50,0.05); }
+
+/* ── Admin ───────────────────────────────────────────────── */
+body.dark-mode .summary-card { background: #1E1E1E; border-color: #2C2C2C; }
+
+body.dark-mode .area-stat-item { border-bottom-color: #2C2C2C; }
+
+body.dark-mode .delete-btn {
+  background: rgba(198,40,40,0.12);
+  border-color: rgba(198,40,40,0.15);
+  color: #EF9A9A;
+}
+body.dark-mode .delete-btn:hover { background: #c62828; color: white; }
+
+body.dark-mode #admin-search {
+  background: #121212;
+  border-color: #2C2C2C;
+  color: #E8EAF0;
+}
+
+/* ── Chatbot ─────────────────────────────────────────────── */
+body.dark-mode #chatbot-window {
+  background: #1E1E1E;
+  border-color: #2C2C2C;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+}
+
+body.dark-mode .bot-message { background: #2C2C2C; color: #E8EAF0; }
+
+body.dark-mode #chatbot-input {
+  background: #121212;
+  border-color: #2C2C2C;
+  color: #E8EAF0;
+}
+
+body.dark-mode .chatbot-input-area { border-top-color: #2C2C2C; }
+
+/* ── Dark Mode Toggle Visibility ─────────────────────────── */
+body.dark-mode .toggle-icon.sun { opacity: 0.4; }
+body.dark-mode .toggle-icon.moon { opacity: 1; }

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="NayePankh Foundation Admin Dashboard — Manage volunteer entries and view analytics." />
+  <title>Admin Dashboard — NayePankh Foundation</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌱</text></svg>" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dark-mode.css" />
+  <style>
+    /* Admin-specific overrides */
+    .admin-search-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    #admin-search {
+      padding: 10px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-full);
+      font-family: var(--font);
+      font-size: 0.88rem;
+      color: var(--text-primary);
+      background: var(--bg-section);
+      outline: none;
+      width: 260px;
+      transition: var(--transition);
+    }
+    #admin-search:focus { border-color: var(--primary); }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav id="navbar" style="position:relative;background:transparent;border:none;backdrop-filter:none;">
+    <div class="container nav-inner">
+      <a href="index.html" class="nav-logo" style="color:white;">
+        <div class="logo-icon">🌱</div>
+        <span style="color:white;">NayePankh<small style="color:rgba(255,255,255,0.7)">Admin</small></span>
+      </a>
+      <div class="nav-right">
+        <div class="dark-toggle">
+          <span class="toggle-icon">☀️</span>
+          <label class="dark-toggle-label" for="dark-mode-toggle">
+            <input type="checkbox" id="dark-mode-toggle" />
+            <span class="toggle-slider"></span>
+          </label>
+          <span class="toggle-icon">🌙</span>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Admin Dashboard -->
+  <main class="dashboard-page">
+    <!-- Header -->
+    <div class="dashboard-header">
+      <div class="container">
+        <div class="dashboard-header-inner">
+          <div class="dashboard-welcome">
+            <h1>Admin Dashboard 🛡️</h1>
+            <p>Logged in as: <strong id="admin-name">Admin</strong></p>
+          </div>
+          <div class="dashboard-actions">
+            <a href="dashboard.html" class="btn btn-outline">📊 User Dashboard</a>
+            <button id="logout-btn" class="btn btn-outline">🚪 Logout</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container" id="admin-content">
+      <!-- Access Denied Message (hidden by default) -->
+      <div id="admin-access-denied" class="access-denied hidden" style="margin-bottom:24px;">
+        <h3>🚫 Access Denied</h3>
+        <p>You don't have admin privileges. Contact the system administrator.</p>
+        <a href="dashboard.html" class="btn btn-ghost" style="margin-top:16px;">← Go to Dashboard</a>
+      </div>
+
+      <!-- ── Summary Cards ── -->
+      <div class="summary-grid" style="margin-top:20px;">
+        <div class="summary-card">
+          <div class="summary-icon" style="background:rgba(46,125,50,0.1);">🧑‍🤝‍🧑</div>
+          <div class="summary-info">
+            <div class="summary-number" id="total-volunteers">—</div>
+            <div class="summary-label">Total Volunteers</div>
+          </div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-icon" style="background:rgba(25,118,210,0.1);">👥</div>
+          <div class="summary-info">
+            <div class="summary-number" id="total-users">—</div>
+            <div class="summary-label">Registered Users</div>
+          </div>
+        </div>
+        <div class="summary-card" style="flex-direction:column;align-items:flex-start;">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+            <div class="summary-icon" style="background:rgba(249,168,37,0.1);">📊</div>
+            <div>
+              <div style="font-size:0.85rem;font-weight:700;">Volunteers by Area</div>
+            </div>
+          </div>
+          <div id="area-breakdown" style="width:100%;padding:0 4px;">
+            <p style="color:var(--text-muted);font-size:0.85rem;">Loading...</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Full Volunteer Table ── -->
+      <div class="dashboard-card">
+        <div class="card-header">
+          <h2>All Volunteers</h2>
+          <div class="admin-search-bar">
+            <input type="text" id="admin-search" placeholder="🔍 Search by name, city, area..." aria-label="Search volunteers" />
+            <button id="export-csv" class="btn btn-ghost" style="padding:9px 18px;font-size:0.85rem;">
+              ⬇️ Export CSV
+            </button>
+          </div>
+        </div>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>City</th>
+                <th>Area</th>
+                <th>Availability</th>
+                <th>Date</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="admin-tbody">
+              <tr>
+                <td colspan="8">
+                  <p class="loading-text" id="admin-table-loading">⏳ Loading volunteer data...</p>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Confirm Delete Modal -->
+  <div class="modal-overlay" id="confirm-modal" role="dialog" aria-modal="true">
+    <div class="confirm-modal">
+      <div style="font-size:2.5rem;margin-bottom:16px;">⚠️</div>
+      <h3>Confirm Deletion</h3>
+      <p id="confirm-message">Are you sure you want to delete this volunteer entry?</p>
+      <div class="confirm-actions">
+        <button id="confirm-no" class="btn btn-ghost">Cancel</button>
+        <button id="confirm-yes" class="btn btn-danger">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/main.js?v=5" type="module"></script>
+  <script src="js/admin.js" type="module"></script>
+</body>
+</html>

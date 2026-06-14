@@ -1,0 +1,304 @@
+{
+  "intents": [
+
+    {
+      "tag": "greeting",
+      "patterns": [
+        "hello",
+        "hi",
+        "hey",
+        "good morning",
+        "good evening",
+        "good afternoon",
+        "hii",
+        "hey there",
+        "namaste",
+        "namaskar",
+        "hello there",
+        "hi there",
+        "hola",
+        "greetings",
+        "sup"
+      ],
+      "responses": [
+        "Hello! 👋 Welcome to NayePankh Foundation. How can I assist you today?",
+        "Hi there! 😊 I'm the NayePankh Assistant. Ask me anything about volunteering, our programs, or how to get involved!",
+        "Namaste! 🌱 Great to have you here. What would you like to know about NayePankh Foundation?"
+      ]
+    },
+
+    {
+      "tag": "volunteer",
+      "patterns": [
+        "how to volunteer",
+        "how can I volunteer",
+        "I want to volunteer",
+        "how do I join",
+        "volunteer kaise kare",
+        "mujhe volunteer banana hai",
+        "join kaise kare",
+        "how to register as volunteer",
+        "volunteer registration",
+        "volunteer sign up",
+        "how to become a volunteer",
+        "I want to join NayePankh",
+        "how can i sign up",
+        "volunteer process kya hai",
+        "volunteering ke liye kya karna hoga"
+      ],
+      "responses": [
+        "To volunteer with us, follow these steps:\n1️⃣ Fill out our Volunteer Registration Form at /volunteer-form.html\n2️⃣ Our team reviews your application\n3️⃣ You receive a confirmation email within 2-3 days\n4️⃣ Welcome orientation + program assignment!\n\nReady to join? Visit: volunteer-form.html 🌱",
+        "Joining NayePankh is simple! Head to our Volunteer Form, fill in your details (name, city, area of interest, availability), and submit. We'll reach out within 2-3 business days. 🤝"
+      ]
+    },
+
+    {
+      "tag": "programs",
+      "patterns": [
+        "what programs do you run",
+        "tell me about your programs",
+        "what do you do",
+        "what initiatives do you have",
+        "NayePankh ke programs kya hain",
+        "kya kaam karte ho",
+        "what activities does NayePankh do",
+        "programs list",
+        "initiatives",
+        "what services do you offer",
+        "your work",
+        "NGO kya karta hai",
+        "kaise help karte ho",
+        "community programs",
+        "what are your projects"
+      ],
+      "responses": [
+        "We run 4 key programs at NayePankh Foundation:\n\n📚 Education Support — Free tutoring & scholarships for underprivileged students\n📢 Awareness Campaigns — Health, hygiene, gender equality, and digital literacy drives\n🤝 Community Welfare — Food, medical aid, disaster relief for vulnerable groups\n🛠️ Skill Development — Vocational training, computer literacy, and entrepreneurship workshops\n\nLearn more at index.html#programs 🌿",
+        "NayePankh Foundation focuses on 4 pillars: Education, Awareness, Community Welfare, and Skill Development. Each program creates lasting, measurable impact across India. 🇮🇳"
+      ]
+    },
+
+    {
+      "tag": "contact",
+      "patterns": [
+        "how to contact you",
+        "contact details",
+        "contact information",
+        "phone number",
+        "email address",
+        "where are you located",
+        "address kya hai",
+        "phone number kya hai",
+        "email kya hai",
+        "reach you",
+        "get in touch",
+        "contact kaise kare",
+        "office address",
+        "kahan hain aap",
+        "helpline number"
+      ],
+      "responses": [
+        "You can reach us through:\n\n📧 Email: info@nayepankh.org\n📞 Phone: +91 98765 43210\n📍 Address: Block A, Sector 12, New Delhi — 110001\n🕘 Hours: Mon–Fri, 9 AM – 6 PM IST\n\nOr fill out the Contact Form on our homepage! 😊",
+        "📬 Contact NayePankh Foundation:\n- Email: info@nayepankh.org\n- Phone: +91 98765 43210\n- Location: New Delhi, India\n\nWe usually respond within 24 hours! ✅"
+      ]
+    },
+
+    {
+      "tag": "internship",
+      "patterns": [
+        "internship",
+        "internship kaise milega",
+        "how to apply for internship",
+        "internship program",
+        "I want an internship",
+        "intern kaise bane",
+        "internship process",
+        "can I intern with you",
+        "internship application",
+        "summer internship",
+        "internship certificate",
+        "internship letter",
+        "kya aap internship dete ho",
+        "student internship",
+        "NGO internship"
+      ],
+      "responses": [
+        "We offer internships for students & fresh graduates! 🎓\n\nHow to apply:\n1️⃣ Register as a volunteer first via volunteer-form.html\n2️⃣ Mention your internship interest in the 'Why volunteer?' field\n3️⃣ Our HR team will contact you for an interview\n\n📋 Duration: 1–3 months\n🎖️ Benefits: Experience Certificate + Letter of Recommendation (unpaid)",
+        "Yes, we have internship opportunities! 🌟 Fill out the Volunteer Form, specify 'internship' in your message, and our team will connect with you. Certificate provided upon completion! 📜"
+      ]
+    },
+
+    {
+      "tag": "donation",
+      "patterns": [
+        "how to donate",
+        "donate kaise kare",
+        "donate kaise karein",
+        "donation kaise kare",
+        "I want to donate",
+        "can I donate",
+        "donation process",
+        "financial contribution",
+        "fund the NGO",
+        "paise donate kaise kare",
+        "paise kaise de",
+        "support financially",
+        "contribution kaise de",
+        "donate money",
+        "how can I contribute",
+        "crowdfunding",
+        "help financially",
+        "bank details for donation",
+        "UPI se donate kaise kare",
+        "NGO ko paise kaise bheje"
+      ],
+      "responses": [
+        "Thank you for your generous heart! 💚\n\nTo donate to NayePankh Foundation:\n📧 Email: donate@nayepankh.org\n📞 Call: +91 98765 43210\n\nOur team will share bank account details, UPI ID, and donation receipt information. Every contribution makes a difference! 🙏",
+        "We deeply appreciate your support! 🌱 Please reach out to donate@nayepankh.org or call +91 98765 43210 to get our donation details (bank transfer, UPI, or cheque). An 80G tax exemption certificate is provided for eligible donations."
+      ]
+    },
+
+    {
+      "tag": "about",
+      "patterns": [
+        "tell me about NayePankh",
+        "what is NayePankh Foundation",
+        "about the NGO",
+        "mission of NayePankh",
+        "vision",
+        "history",
+        "NayePankh ke baare mein batao",
+        "NGO ke baare mein",
+        "who are you",
+        "NayePankh kya hai",
+        "foundation ki history",
+        "about your organization",
+        "what does NayePankh mean",
+        "NGO ki founding story",
+        "when was NayePankh founded"
+      ],
+      "responses": [
+        "🌱 NayePankh Foundation is a registered non-profit NGO founded in 2018, dedicated to empowering underserved communities across India.\n\n🎯 Mission: Provide equal opportunities through education, skill-building, and community programs.\n👁️ Vision: A society where talent — not circumstance — determines one's future.\n💡 Values: Integrity, Inclusion, Innovation, and Impact.\n\n'NayePankh' means 'New Wings' — we believe every dream deserves a chance to fly! 🕊️",
+        "NayePankh Foundation was established in 2018 with the vision of a society where no dream goes unfulfilled. We've since impacted 10,000+ lives through 50+ programs, powered by 500+ volunteers across India. 🇮🇳"
+      ]
+    },
+
+    {
+      "tag": "working_hours",
+      "patterns": [
+        "working hours",
+        "office hours",
+        "when are you open",
+        "timing kya hai",
+        "kab open rehte ho",
+        "availability",
+        "when can I reach you",
+        "open time",
+        "close time",
+        "what time do you open",
+        "are you open on weekends",
+        "Sunday ko open ho",
+        "Saturday ko contact kar sakte hain",
+        "office timing",
+        "when to call"
+      ],
+      "responses": [
+        "Our working hours are:\n🕘 Monday–Friday: 9:00 AM – 6:00 PM IST\n🕙 Saturday: 10:00 AM – 2:00 PM IST\n🚫 Sunday: Closed\n\nFor urgent queries, email us at info@nayepankh.org — we respond within 24 hours! 📧",
+        "We're available Mon–Fri (9 AM – 6 PM) and Saturday (10 AM – 2 PM). Outside office hours? Drop us an email at info@nayepankh.org and we'll respond ASAP! ⏰"
+      ]
+    },
+
+    {
+      "tag": "certificate",
+      "patterns": [
+        "certificate milega kya",
+        "do I get a certificate",
+        "volunteer certificate",
+        "completion certificate",
+        "proof of volunteering",
+        "letter of recommendation",
+        "LOR milega",
+        "certificate for internship",
+        "kya certificate dete ho",
+        "internship certificate",
+        "recommendation letter",
+        "experience letter",
+        "will I get a certificate",
+        "certificate kab milega",
+        "certificate process"
+      ],
+      "responses": [
+        "Yes! 🎉 All volunteers receive:\n\n📜 Volunteer Certificate — issued after completing your commitment\n🔖 Letter of Recommendation — for internship applicants upon request\n\nCertificates are sent digitally within 7 days of program completion. Valid and recognized! ✅",
+        "Absolutely! 🌟 A digital completion certificate is provided to all volunteers after their tenure. Internship applicants also receive an LOR (Letter of Recommendation). These are issued within a week of completion. 🎓"
+      ]
+    },
+
+    {
+      "tag": "thanks",
+      "patterns": [
+        "thank you",
+        "thanks",
+        "thanks a lot",
+        "thank you so much",
+        "shukriya",
+        "dhanyawad",
+        "bahut shukriya",
+        "many thanks",
+        "appreciate it",
+        "that was helpful",
+        "very helpful",
+        "awesome",
+        "great help",
+        "you helped me",
+        "helpful information"
+      ],
+      "responses": [
+        "You're most welcome! 😊 Happy to help. Is there anything else you'd like to know about NayePankh Foundation?",
+        "Glad I could help! 🌱 Feel free to ask anything else. Together we can make a difference! 💚",
+        "Thank you for your kind words! 🙏 We're always here to help. Don't forget to check out our programs at index.html#programs!"
+      ]
+    },
+
+    {
+      "tag": "goodbye",
+      "patterns": [
+        "bye",
+        "goodbye",
+        "see you",
+        "see ya",
+        "later",
+        "take care",
+        "alvida",
+        "phir milenge",
+        "ok bye",
+        "cya",
+        "good night",
+        "good bye",
+        "that's all",
+        "I am done",
+        "nothing else"
+      ],
+      "responses": [
+        "Goodbye! 👋 Thank you for connecting with NayePankh Foundation. Have a wonderful day! 🌱",
+        "See you soon! 😊 Remember, you can always volunteer, donate, or spread the word to help us empower more communities. Take care! 💚",
+        "Alvida! 🙏 Thank you for your time. Visit us again anytime you have questions. Together we can create change! 🇮🇳"
+      ]
+    },
+
+    {
+      "tag": "fallback",
+      "patterns": [
+        "xyz",
+        "random text",
+        "I don't know",
+        "something else",
+        "other query"
+      ],
+      "responses": [
+        "I'm not sure I understand that. 🤔 Could you rephrase? You can ask me about volunteering, our programs, donations, internships, or contact details!",
+        "Hmm, I didn't quite catch that. Try asking about: volunteering, programs, internships, donations, or contact info. 😊",
+        "I'm still learning! 🌱 For complex queries, please reach out to us directly at info@nayepankh.org or call +91 98765 43210."
+      ]
+    }
+
+  ]
+}
